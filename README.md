@@ -78,7 +78,7 @@ uv pip install .
 For contributors, install development and optional Discord dependencies:
 
 ```bash
-uv pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 ## CLI
