@@ -70,7 +70,7 @@ uv pip install .
 若要開發、執行完整測試及 Discord 介面：
 
 ```bash
-uv pip install -e ".[dev]"
+uv sync --extra dev
 ```
 
 ## CLI

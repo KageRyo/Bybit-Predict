@@ -17,10 +17,13 @@ strategies.
 ```bash
 git clone https://github.com/KageRyo/Bybit-Predict.git
 cd Bybit-Predict
-uv venv --python 3.11 .venv
+uv sync --python 3.11 --extra dev
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-uv pip install -e ".[dev]"
 ```
+
+`uv sync` installs the exact versions pinned in `uv.lock`, the same versions CI
+uses. If you change dependencies in `pyproject.toml`, run `uv lock` and commit
+the updated `uv.lock`; CI fails when the lock file is out of date.
 
 Run the same checks used by CI before opening a pull request:
 
