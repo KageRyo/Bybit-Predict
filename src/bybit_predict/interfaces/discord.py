@@ -85,7 +85,10 @@ def _result_embed(discord: Any, result: PredictionResult) -> Any:
     """Keep Discord rendering separate from the market-analysis domain."""
     embed = discord.Embed(
         title=f"{result.symbol} · {result.interval} Analysis",
-        description="Rule-based signal for reference only — not financial advice.",
+        description=(
+            "Rule-based signal, for reference only. Investing always carries risk, "
+            "and you can make money or lose it on crypto."
+        ),
         color=0x7CEEFF,
     )
     embed.add_field(name="Trend", value=DISPLAY_TRENDS[result.trend].title(), inline=True)

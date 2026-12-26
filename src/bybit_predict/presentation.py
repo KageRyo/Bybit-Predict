@@ -40,7 +40,8 @@ def format_result_text(result: PredictionResult) -> str:
     lines.extend(
         [
             "",
-            "Informational market analysis only; not financial advice or a trading instruction.",
+            "Results are for reference only. Investing always carries risk,",
+            "and you can make money or lose it on crypto.",
         ]
     )
     return "\n".join(lines)
@@ -85,8 +86,8 @@ def format_backtest_result_text(result: BacktestResult) -> str:
     lines.extend(
         [
             "",
-            "Historical results use the assumptions above; they are not financial advice",
-            "or a guarantee of future performance.",
+            "Past results use the assumptions above and may not repeat.",
+            "Investing always carries risk, and you can make money or lose it on crypto.",
         ]
     )
     return "\n".join(lines)

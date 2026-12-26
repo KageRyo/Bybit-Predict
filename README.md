@@ -20,8 +20,8 @@ to produce market signals and reference levels. The current
 and IQR, and uses Fibonacci ratios for the reference levels. It only reads
 public market data and never places orders.
 
-> Crypto prices move fast. Treat these signals as reference only, not
-> investment advice.
+> Results are for reference only. Investing always carries risk, and you can
+> make money or lose it on crypto.
 
 ## Highlights
 
