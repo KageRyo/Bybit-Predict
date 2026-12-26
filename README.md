@@ -287,7 +287,7 @@ release procedure.
 
 ## Contributing and history
 
-Thanks to prior contributors, including [RRAaru](https://github.com/RRAaru). New contributors are welcome—start with
+Thanks to prior contributors, including [RRAaru](https://github.com/RRAaru). New contributors are welcome. Start with
 [good first issues](https://github.com/KageRyo/Bybit-Predict/labels/good%20first%20issue)
 or read [CONTRIBUTING.md](https://github.com/KageRyo/Bybit-Predict/blob/main/CONTRIBUTING.md).
 
