@@ -101,7 +101,7 @@ def test_presentation_labels_rule_based_results(candles: tuple) -> None:
     result = PredictionService(Market()).analyze("BTCUSDT", limit=42)
 
     assert "rule-based, not ML" in format_result_text(result)
-    assert "not financial advice" in format_result_text(result)
+    assert "Investing always carries risk" in format_result_text(result)
 
 
 def test_backtest_cli_downloads_and_optionally_saves_reproducible_data(
