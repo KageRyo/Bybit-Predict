@@ -133,6 +133,22 @@ def test_engine_applies_fee_and_slippage_to_trade_returns() -> None:
     assert result.baselines[0].total_return == pytest.approx(12.87 / 12.12 - 1 - 0.02)
 
 
+def test_equity_stays_at_zero_after_a_short_loses_more_than_everything() -> None:
+    falling = tuple(candle(i, open_price=30 - i, close=30 - i) for i in range(12))
+    tripling = tuple(candle(i, open_price=10, close=30) for i in (12, 13))
+
+    result = BacktestEngine(FixedStrategy(SignalTrend.BEARISH), analysis_window=12).run(
+        falling + tripling, symbol="BTCUSDT", interval="240"
+    )
+
+    assert [trade.net_return for trade in result.trades] == [-2.0, -2.0]
+    assert [point.value for point in result.equity_curve] == [0.0, 0.0]
+    assert result.metrics.total_return == -1.0
+    assert result.metrics.maximum_drawdown == -1.0
+    sma = next(item for item in result.baselines if item.name == "sma-10-20-direction")
+    assert (sma.trade_count, sma.total_return) == (2, -1.0)
+
+
 def test_directional_accuracy_is_explicitly_close_to_close_at_gap_open() -> None:
     candles = (
         candle(0, open_price=100, close=100),
