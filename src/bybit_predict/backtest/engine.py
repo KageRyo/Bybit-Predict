@@ -80,7 +80,7 @@ class BacktestEngine:
                 trade = self._trade(signal.trend, window[-1], execution)
                 trades.append(trade)
                 step_return = trade.net_return
-            equity *= 1 + step_return
+            equity = self._compound(equity, step_return)
             step_returns.append(step_return)
             equity_curve.append(EquityPoint(timestamp=execution.timestamp, value=equity))
 
@@ -128,6 +128,11 @@ class BacktestEngine:
             gross_return=gross_return,
             net_return=net_return,
         )
+
+    @staticmethod
+    def _compound(equity: float, net_return: float) -> float:
+        """Apply one return. A short can lose more than 100%; equity then ends at zero."""
+        return max(0.0, equity * (1 + net_return))
 
     def _entry_price(self, price: float, trend: SignalTrend) -> float:
         adjustment = (
@@ -214,7 +219,7 @@ class BacktestEngine:
                 continue
             trend = SignalTrend.BULLISH if short_average > long_average else SignalTrend.BEARISH
             trade = self._trade(trend, candles[signal_index], candles[signal_index + 1])
-            equity *= 1 + trade.net_return
+            equity = self._compound(equity, trade.net_return)
             trade_count += 1
         return equity - 1, trade_count
 

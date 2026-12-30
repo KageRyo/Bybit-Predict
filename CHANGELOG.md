@@ -7,6 +7,10 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Backtest equity and the SMA directional baseline stop at zero when a short loses more than 100% in one candle. Before, equity became negative and the next loss turned it positive again. Reports without such a trade do not change.
+
 ## [4.1.7] - 2026-11-15
 
 Documentation-only release; the package code is the same as 4.1.6.
