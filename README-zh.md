@@ -5,7 +5,7 @@
 
 **用 Bybit V5 公開市場資料做規則式加密貨幣市場分析、產生訊號，並可整合 Discord。**
 
-> **目前正式版本：v4.1.7**。這版只更新文件：修正多處錯誤，並修好 PyPI 頁面上的 README 連結。程式和 v4.1.6 相同；v4.1.6 修正了線性合約空單報酬的算法，最大回撤改為把初始資金算進去，即時 CLI／Discord 分析也改成只用已收線 K 線。最後一個 legacy 版本是 v3.1。
+> **目前正式版本：v4.1.8**。做空單根 K 線虧損超過 100% 時，回測權益會停在零；以前會變成負數，再虧一次又變回正數。沒有這種交易的報告不受影響。v4.1.6 修正了線性合約空單報酬的算法，最大回撤改為把初始資金算進去，即時 CLI／Discord 分析也改成只用已收線 K 線。最後一個 legacy 版本是 v3.1。
 
 [English](README.md)
 
@@ -234,6 +234,7 @@ PR 會在 Python 3.11、3.12 與 3.13 執行上述檢查。請參閱 [CONTRIBUTI
 - **v4.1.5**：加強 Candle 與 API 的穩定性、驗證 interval 與 dataset 重跑、SMA baseline 改為線性時間計算、明確定義指標語意、強制品質檢查，以及 `main` 分支保護規則。
 - **v4.1.6**：修正線性合約空單報酬，最大回撤改計入初始資金；即時分析改用已收線 K 線，資料不夠時最多再補抓一頁（[#64](https://github.com/KageRyo/Bybit-Predict/issues/64)–[#66](https://github.com/KageRyo/Bybit-Predict/issues/66)）。
 - **v4.1.7**：修正文件錯誤、改寫成更白話的說明，並讓 README 連結在 PyPI 上也能用（[#73](https://github.com/KageRyo/Bybit-Predict/issues/73)）。
+- **v4.1.8**：做空虧損超過 100% 後，回測權益停在零（[#83](https://github.com/KageRyo/Bybit-Predict/pull/83)）。
 - **後續**：可在同一 strategy contract 下加入更多策略；ML 是未來可能的方向。
 
 ## 貢獻與歷史

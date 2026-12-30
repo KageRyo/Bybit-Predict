@@ -278,7 +278,7 @@ wheels = [
 
 [[package]]
 name = "bybit-predict"
-version = "4.1.7"
+version = "4.1.8"
 source = { editable = "." }
 dependencies = [
     { name = "pybit" },
