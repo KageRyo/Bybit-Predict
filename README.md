@@ -6,7 +6,7 @@
 **Rule-based cryptocurrency market analysis and signals from public Bybit V5
 market data, with optional Discord integration.**
 
-> **Current release: v4.1.7.** This documentation release corrects several documentation errors and fixes README links on the PyPI page. The code is the same as v4.1.6, which fixed linear-contract short returns, included starting equity in maximum drawdown, and made live CLI/Discord analysis use only completed candles. The last legacy release was v3.1.
+> **Current release: v4.1.8.** Backtest equity now stops at zero when a short loses more than 100% in one candle. Before, equity became negative and the next loss turned it positive again. Reports without such a trade do not change. v4.1.6 fixed linear-contract short returns, included starting equity in maximum drawdown, and made live CLI/Discord analysis use only completed candles. The last legacy release was v3.1.
 
 [正體中文](https://github.com/KageRyo/Bybit-Predict/blob/main/README-zh.md)
 
@@ -282,6 +282,7 @@ release procedure.
 - **v4.1.6:** corrected linear short returns and initial-equity drawdown, plus completed-candle live analysis with bounded pagination ([#64](https://github.com/KageRyo/Bybit-Predict/issues/64)–[#66](https://github.com/KageRyo/Bybit-Predict/issues/66)).
 - **v4.1.7:** documentation corrections, plainer wording, and README links that
   work on PyPI ([#73](https://github.com/KageRyo/Bybit-Predict/issues/73)).
+- **v4.1.8:** backtest equity stops at zero after a short loses more than 100% ([#83](https://github.com/KageRyo/Bybit-Predict/pull/83)).
 - **Later:** more strategies can implement the same strategy contract; ML is
   one possible future direction.
 

@@ -7,6 +7,12 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.1.8] - 2026-12-30
+
+### Changed
+
+- The risk notices in CLI, Discord and backtest reports use plainer wording ([#81]).
+
 ### Fixed
 
 - Backtest equity and the SMA directional baseline stop at zero when a short loses more than 100% in one candle. Before, equity became negative and the next loss turned it positive again. Reports without such a trade do not change.
@@ -145,7 +151,8 @@ Documentation-only release; the package code is the same as 4.1.6.
 
 - Latest release before the v4 architecture modernization.
 
-[Unreleased]: https://github.com/KageRyo/Bybit-Predict/compare/v4.1.7...HEAD
+[Unreleased]: https://github.com/KageRyo/Bybit-Predict/compare/v4.1.8...HEAD
+[4.1.8]: https://github.com/KageRyo/Bybit-Predict/compare/v4.1.7...v4.1.8
 [4.1.7]: https://github.com/KageRyo/Bybit-Predict/compare/v4.1.6...v4.1.7
 [4.1.6]: https://github.com/KageRyo/Bybit-Predict/compare/v4.1.5...v4.1.6
 [4.1.5]: https://github.com/KageRyo/Bybit-Predict/compare/v4.1.4...v4.1.5
@@ -168,3 +175,4 @@ Documentation-only release; the package code is the same as 4.1.6.
 [#65]: https://github.com/KageRyo/Bybit-Predict/issues/65
 [#66]: https://github.com/KageRyo/Bybit-Predict/issues/66
 [#73]: https://github.com/KageRyo/Bybit-Predict/issues/73
+[#81]: https://github.com/KageRyo/Bybit-Predict/pull/81
